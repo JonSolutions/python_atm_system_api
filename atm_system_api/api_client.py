@@ -34,10 +34,10 @@ def get_customers(username, password):
     print(f' Reason :{customers.reason} - Text: {customers.text} --> Categories List Status Code: {customers.status_code}')
     return customers_dict
 
-def create_customer(username, password, customer_data):
-    header, refresh_token = get_token(username, password)
+def create_customer(customer_data):
+    # header, refresh_token = get_token(username, password)
     try:
-        create_customers = requests.post(customersBaseUrl, json = customer_data, headers=header)
+        create_customers = requests.post(customersBaseUrl, json = customer_data)
     except Exception as e:
         print(f' Create Category Error: {e}')
     finally:
@@ -155,7 +155,7 @@ def delete_send(username, password, send_id):
 
 customer_data = {
     'first_name': 'jhhohj',
-    'lastname': 'jok',
+    'last_name': 'jok',
     'username' : 'usernamje13',
     'phone_number': '19876553221',
     'password': '098766421',
@@ -177,9 +177,9 @@ send_data = {
     'send_to': f'12345678',
 }
 
-header, refresh_token = get_token('admin', 'admin')
-get_customers("admin", "admin")
-# create_customer("admin", "admin", customer_data)
+# header, refresh_token = get_token('admin', 'admin')
+# get_customers("admin", "admin")
+create_customer(customer_data)
 # update_customer("12345678", "12345678", customer_data,1)
 # delete_customer("admin", "admin", 3)
 

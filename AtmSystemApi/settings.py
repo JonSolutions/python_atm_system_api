@@ -25,7 +25,25 @@ SECRET_KEY = 'django-insecure-*mt1_a!=gh+7=7@u81!a!&#gocyuag&loz_a65e4d5vpk=_8n9
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = [
+    "http://localhost:8080",
+    "http://127.0.0.1:8080",
+    "127.0.0.1",
+]
+
+CORS_ALLOWED_ORIGINS = [
+    "http://localhost:8080",  # Spring Boot dev server
+    "http://127.0.0.1:8080",  # Alternative loopback
+    "https://your-production-frontend.com",
+]
+
+
+CSRF_TRUSTED_ORIGINS = [
+    "http://localhost:8080",
+    "http://127.0.0.1:8080",
+    "http://127.0.0.1:8000",
+]
+
 
 
 # Application definition
@@ -39,7 +57,8 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'atm_system_api',
     'rest_framework',
-    'rest_framework_simplejwt',
+    # 'rest_framework_simplejwt',
+    'corsheaders',
 ]
 
 MIDDLEWARE = [
@@ -50,6 +69,7 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    'corsheaders.middleware.CorsMiddleware',
 ]
 
 ROOT_URLCONF = 'AtmSystemApi.urls'
@@ -77,10 +97,18 @@ WSGI_APPLICATION = 'AtmSystemApi.wsgi.application'
 # https://docs.djangoproject.com/en/5.2/ref/settings/#databases
 
 DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
-    }
+    # 'default': {
+    #     'ENGINE': 'django.db.backends.sqlite3',
+    #     'NAME': BASE_DIR / 'db.sqlite3',
+    # },
+    "default": {
+        "ENGINE": "django.db.backends.mysql",
+        "NAME": "atm_api",
+        "USER": "root",
+        "PASSWORD": "@Joseph84",
+        "HOST": "localhost",
+        "PORT": "3306",
+    },
 }
 
 
@@ -128,7 +156,7 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 AUTH_USER_MODEL = 'atm_system_api.Customer'
 
-#jwt auth configuration
+# #jwt auth configuration
 
 from datetime import timedelta
 
