@@ -29,7 +29,7 @@ ALLOWED_HOSTS = [
     "http://localhost:8080",
     "http://127.0.0.1:8080",
     "127.0.0.1",
-    "https://josef-atm-system.onrender.com"
+    "https://josef-atm-system.onrender.com",
     "josef-atm-system.onrender.com"
 ]
 
@@ -37,6 +37,7 @@ CORS_ALLOWED_ORIGINS = [
     "http://localhost:8080",  # Spring Boot dev server
     "http://127.0.0.1:8080",  # Alternative loopback
     "https://josef-atm-system.onrender.com",
+    'josef-atm-system.onrender.com'
 ]
 
 
@@ -44,6 +45,9 @@ CSRF_TRUSTED_ORIGINS = [
     "http://localhost:8080",
     "http://127.0.0.1:8080",
     "http://127.0.0.1:8000",
+    "127.0.0.1",
+    "https://josef-atm-system.onrender.com",
+    "josef-atm-system.onrender.com"
 ]
 
 
